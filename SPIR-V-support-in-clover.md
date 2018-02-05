@@ -7,7 +7,7 @@ If you want to try out SPIR-V support in clover, you first need the following de
 
 ## Clone and build SPIRV-Tools
 
-```
+```bash
 cd ${SPIRVTOOLS_ROOT}
 git clone https://github.com/KhronosGroup/SPIRV-Tools
 cd ${SPIRVTOOLS_BUILD}
@@ -18,7 +18,7 @@ ninja install
 
 ## Clone and build llvm-spirv
 
-```
+```bash
 cd ${LLVMSPIRV_ROOT}
 git clone -b integrate_with_mesa https://github.com/pierremoreau/llvm-spirv
 cd ${LLVMSPIRV_BUILD}
@@ -29,7 +29,7 @@ ninja install
 
 ## Clone and build Mesa
 
-```
+```bash
 cd ${MESA_ROOT}
 git clone -b clover_spirv_series_v3 https://github.com/pierremoreau/mesa
 PKG_CONFIG_PATH="${LLVMSPIRV_INSTALL_PREFIX}/lib/pkgconfig:${SPIRVTOOLS_INSTALL_PREFIX}/lib64/pkgconfig" meson . ${MESA_BUILD}
@@ -45,14 +45,15 @@ sudo ln -s ${MESA_INSTALL_PREFIX}/etc/OpenCL/vendors/mesa.icd /etc/OpenCL/vendor
 
 ## Use the support
 
-Create a environment file with the following content (replace the variables by their content:
-```
-#!/bin/bash
+Create a environment file with the following content:
+```bash
+echo "#!/bin/bash
 
 PATH="${LLVMSPIRV_INSTALL_PREFIX}/bin${PATH:-:${PATH}}"
 LD_LIBRARY_PATH="${SPIRVTOOLS_INSTALL_PREFIX}/lib64:${LLVMSPIRV_INSTALL_PREFIX}:${MESA_INSTALL_PREFIX}${LD_LIBRARY_PATH:-:${LD_LIBRARY_PATH}}
 
 export PATH LD_LIBRARY_PATH
+" > mesa-spirvenv.sh
 ```
 
 Before running existing OpenCL applications, source the environment file you just created (using the `source` command, and set the environment variable `CLOVER_USE_SPIRV=1` to use the new SPIR-V path.
