@@ -24,7 +24,7 @@ ninja install
 git clone -b integrate_with_mesa https://github.com/pierremoreau/llvm-spirv ${LLVMSPIRV_ROOT}
 mkdir ${LLVMSPIRV_BUILD} ${LLVMSPIRV_INSTALL_PREFIX}
 cd ${LLVMSPIRV_BUILD}
-cmake -GNinja -DCMAKE_INSTALL_PREFIX="${LLVMSPIRV_INSTALL_PREFIX}" -DSPIRV_USE_LLVM_API=OFF ${LLVMSPIRV_ROOT}
+cmake -GNinja -DCMAKE_INSTALL_PREFIX="${LLVMSPIRV_INSTALL_PREFIX}" ${LLVMSPIRV_ROOT}
 ninja install
 ```
 
