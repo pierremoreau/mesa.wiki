@@ -61,3 +61,10 @@ export PATH LD_LIBRARY_PATH" > ../mesa-spirvenv.sh
 ```
 
 Before running existing OpenCL applications, source the environment file you just created (using the `source` command).
+
+To compile an OpenCL C file to SPIR-V, you will need to first source the environment file from before and then run the following commands:
+```bash
+clang++ -emit-llvm -target spir64-unknown-unknown -cl-std=CL1.1 -include opencl-c.h -o your_file.bc -c your_file.cl
+llvm-spirv -o your_file.spv your_file.bc
+```
+Replace “your_file” by the name of you OpenCL C file, and replace “spir64-unknown-unknown” by “spir-unknown-unknown” if your GPU is from the Tesla family; to know if your card is from the Tesla family, look at the [Nouveau wiki](https://nouveau.freedesktop.org/wiki/CodeNames/#NV50).
