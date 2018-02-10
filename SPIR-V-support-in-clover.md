@@ -60,4 +60,4 @@ LD_LIBRARY_PATH=\"${SPIRVTOOLS_INSTALL_PREFIX}/lib64:${LLVMSPIRV_INSTALL_PREFIX}
 export PATH LD_LIBRARY_PATH" > ../mesa-spirvenv.sh
 ```
 
-Before running existing OpenCL applications, source the environment file you just created (using the `source` command), and set the environment variable `CLOVER_USE_SPIRV=1` to use the new SPIR-V path.
+Before running existing OpenCL applications, source the environment file you just created (using the `source` command).
